@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "disableAutoMode": "disable",
+  "allowManagedHooksOnly": true,
+  "allowManagedMcpServersOnly": true,
+  "allowedMcpServers": [],
+  "allowManagedPermissionRulesOnly": true,
+  "permissions": {
+    "defaultMode": "default",
+    "disableBypassPermissionsMode": "disable",
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.azure/**)",
+      "Read(~/.config/gcloud/**)",
+      "Read(~/.kube/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.docker/**)",
+      "Read(~/Private/**)",
+      "Read(~/.npmrc)",
+      "Read(~/.pypirc)",
+      "Read(~/.netrc)",
+      "Read(~/.git-credentials)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/secrets/**)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/.npmrc)",
+      "Read(**/.pypirc)",
+      "Read(**/*.p12)",
+      "Read(**/*.pfx)",
+      "Edit(~/.ssh/**)",
+      "Edit(~/.aws/**)",
+      "Edit(~/.azure/**)",
+      "Edit(~/.config/gcloud/**)",
+      "Edit(~/.kube/**)",
+      "Edit(~/.gnupg/**)",
+      "Edit(~/.config/gh/**)",
+      "Edit(~/.docker/**)",
+      "Edit(~/Private/**)",
+      "Edit(~/.npmrc)",
+      "Edit(~/.pypirc)",
+      "Edit(~/.netrc)",
+      "Edit(~/.git-credentials)",
+      "Edit(**/.env)",
+      "Edit(**/.env.*)",
+      "Edit(**/secrets/**)",
+      "Edit(**/*.pem)",
+      "Edit(**/*.key)",
+      "Edit(**/.npmrc)",
+      "Edit(**/.pypirc)",
+      "Edit(**/*.p12)",
+      "Edit(**/*.pfx)",
+      "PowerShell",
+      "Bash(sudo *)",
+      "Bash(npm publish *)",
+      "Bash(twine upload *)",
+      "Bash(terraform apply *)",
+      "Bash(terraform destroy *)",
+      "Bash(kubectl apply *)",
+      "Bash(kubectl delete *)",
+      "Bash(docker *)",
+      "Bash(gh pr merge *)",
+      "Bash(git push *--force*)",
+      "Bash(git push -f *)",
+      "Bash(git push * -f *)",
+      "Bash(git push *)",
+      "Bash(gh pr create *)",
+      "WebSearch",
+      "WebFetch"
+    ],
+    "ask": [
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(git commit *)",
+      "Bash(rm *)",
+      "Bash(git reset *)",
+      "Bash(git clean *)",
+      "Bash(npm ci *)",
+      "Bash(npm install *)",
+      "Bash(pip install *)",
+      "Bash(python -m pip install *)",
+      "Bash(npm run lint)",
+      "Bash(npm test)",
+      "Edit"
+    ],
+    "allow": [
+      "Bash(git status --short)",
+      "Bash(git diff --stat)",
+      "Bash(git log -1 --oneline)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "autoAllowBashIfSandboxed": false,
+    "enableWeakerNestedSandbox": false,
+    "enableWeakerNetworkIsolation": false,
+    "filesystem": {
+      "allowManagedReadPathsOnly": true,
+      "denyRead": [
+        "~/.env",
+        "~/**/.env",
+        "~/**/.env.*",
+        "~/**/secrets",
+        "~/**/*.pem",
+        "~/**/*.key",
+        "~/**/*.p12",
+        "~/**/*.pfx",
+        "~/**/.npmrc",
+        "~/**/.pypirc"
+      ]
+    },
+    "network": {
+      "allowManagedDomainsOnly": true,
+      "strictAllowlist": true,
+      "allowedDomains": []
+    },
+    "credentials": {
+      "envVars": [
+        {
+          "name": "GITHUB_TOKEN",
+          "mode": "deny"
+        },
+        {
+          "name": "GH_TOKEN",
+          "mode": "deny"
+        },
+        {
+          "name": "NPM_TOKEN",
+          "mode": "deny"
+        },
+        {
+          "name": "NODE_AUTH_TOKEN",
+          "mode": "deny"
+        },
+        {
+          "name": "AWS_ACCESS_KEY_ID",
+          "mode": "deny"
+        },
+        {
+          "name": "AWS_SECRET_ACCESS_KEY",
+          "mode": "deny"
+        },
+        {
+          "name": "AWS_SESSION_TOKEN",
+          "mode": "deny"
+        },
+        {
+          "name": "GOOGLE_APPLICATION_CREDENTIALS",
+          "mode": "deny"
+        },
+        {
+          "name": "AZURE_CLIENT_SECRET",
+          "mode": "deny"
+        }
+      ]
+    }
+  },
+  "cleanupPeriodDays": 1
+}

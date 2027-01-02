@@ -14,6 +14,7 @@ AIエージェントに任せる日々の作業を、再利用できるSkillと�
 | [codex-hardening](skills/codex-hardening/SKILL.md) | Codex CLIの版と設定を診断し、専用profileの導入・sandbox動作検証・復旧を行う |
 | [claude-code-hardening](skills/claude-code-hardening/SKILL.md) | Claude Codeの利用シナリオに合う推奨サンプルを選び、設定候補を生成・照合する。実機での有効化確認は別手順 |
 | [package-cooldown](skills/package-cooldown/SKILL.md) | パッケージ管理ツールの公開後待機期間を診断し、変更先・差分・実効値を示して未設定項目に適用する |
+| [claude-policy-advisor](skills/claude-policy-advisor/SKILL.md) | 第三者Skill・通信拒否・MCP権限を診断し、設定候補の保存・照合と限定的な変更・復旧を行う。実機での有効化確認は別手順 |
 
 ## 導入と使い方
 
@@ -34,10 +35,10 @@ Codex／Claude Codeとも、同じ[取得・配置・照合手順](docs/installa
 
 共通scriptにはPython 3.10以上とGit、POSIX環境が必要です。初期の検証環境はLinuxです。取得先にはworkspace内などの**書き込みが許可された作業領域**を指定し、`/tmp`が使えることは前提にしません。配置先の`.agents`や`.claude`が保護されている場合も、自動で設定を緩めず停止します。
 
-全6つを導入する場合は、対象プロジェクトでエージェントを開き、以下の依頼文を送ってください。`agent`は`codex`・`claude`・`both`から選びます。`both`は同じ版を2つの配置先へ別々に導入します。`scope`はプロジェクト用なら`project`、個人の全プロジェクトで共通利用するなら`user`です。これらは依頼文の選択項目で、scriptのCLIオプションではありません。
+全7つを導入する場合は、対象プロジェクトでエージェントを開き、以下の依頼文を送ってください。`agent`は`codex`・`claude`・`both`から選びます。`both`は同じ版を2つの配置先へ別々に導入します。`scope`はプロジェクト用なら`project`、個人の全プロジェクトで共通利用するなら`user`です。これらは依頼文の選択項目で、scriptのCLIオプションではありません。
 
 ```text
-以下のリポジトリから、全6つのSkillを導入してください。
+以下のリポジトリから、全7つのSkillを導入してください。
 
 repository: DharmaDoll/agent-control-plane
 ref: refs/heads/main
@@ -51,6 +52,7 @@ skills:
 - codex-hardening
 - claude-code-hardening
 - package-cooldown
+- claude-policy-advisor
 
 配布元の docs/installation.md にある固定取得手順と、
 同じcommitの scripts/manage_skills.py の install・verify を使ってください。
@@ -222,6 +224,20 @@ profileは`<codex-home>/acp-review.config.toml`または`acp-development.config.
 認証情報の既知パスはデフォルトで読み書きを拒否します。AWS・Google Cloud・Azure・OCI・Kubernetesのほか、SSH、Docker、Terraform、Pulumi、Vault、GitHub/GitLabなど**21グループ・26パス**が対象です。認証情報の中身は読みません。`--user-home`でOSのホームを明示し、例外が必要なら利用者の承認を得て`--disable-protection aws`などを指定します。別の保存先・環境変数・OSの資格情報ストアまで保護するものではありません。
 
 コマンド制御は別の`--mode command-rules`で管理します。`sudo`をdeny、`rm`をask、代表的なルート・ホーム削除をdenyとするルールを生成します。このrulesファイルは**同じCodex homeを使う他のセッションにも影響**するため、プロファイルとは別に計画・承認・適用します。既存rulesは上書きせず、対応するリテラル構文とCodex自身の判定を検証します。任意の削除処理を防ぐ保証や、すべての実行で確認画面が出る保証ではありません。[対象パス・opt-out・適用範囲](skills/codex-hardening/references/default-protections.md)を確認してください。
+
+### Claude Codeのポリシー診断
+
+`claude-policy-advisor` を正式な配布Skillとして追加しました。第三者Skillの導入前検査、通信拒否の原因確認、MCP権限の照合、設定候補の保存・照合を担当します。初期のsandbox設定を用途別に作る `claude-code-hardening` とは別の役割で、どちらも単独で利用できます。
+
+> /claude-policy-advisor この第三者Skillを検査して、使うために必要な権限と未検査範囲を示して。対象のコードは実行しないで。
+
+> /claude-policy-advisor このMCP一覧を照合して、読み取りだけ許可する候補を作って。有効化はせず、候補ファイルの保存・照合まで行って。
+
+hardeningの「用途に応じて最小の権限を選ぶ」「候補生成と有効化を分ける」「設定の継承元と実際の拒否動作を確認する」「限定した復旧手順を用意する」という方針を取り入れています。候補は `plan → export → verify` で新しい非公開ファイルへ保存します。既存設定は上書きせず、`ARTIFACT_MATCH` は入力候補との一致だけを示します。
+
+ローカル設定を明示的に変更する場合は、Gitルート・追跡状態・プレビューIDを検査します。組織状態が不明なMCPの許可・復元や、検出上限を超えたSkillの承認は停止します。**Claude実機で検証済みの版はありません。** Skillの配置だけでは設定やhookは有効になりません。
+
+[使い方と関連文書](skills/claude-policy-advisor/README.md)、[候補作成・有効化・復旧](skills/claude-policy-advisor/references/operations.md)、[検証記録](skills/claude-policy-advisor/evals/validation.md)、[採用判断と役割分担](docs/claude-policy-advisor.md)を参照してください。`reviews/claude-policy-advisor-v5/` は原案と評価時点の記録として保持し、配布・実行時には参照しません。
 
 ### Claude Code版のhardening
 

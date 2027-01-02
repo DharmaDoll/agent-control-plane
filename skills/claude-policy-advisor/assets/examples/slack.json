@@ -1,0 +1,13 @@
+{
+  "server": "claude_ai_Slack",
+  "example": true,
+  "tools": [
+    {"name": "slack_search_messages", "annotations": {"readOnlyHint": true}},
+    {"name": "slack_read_thread", "annotations": {"readOnlyHint": true}},
+    {"name": "slack_send_message", "annotations": {"readOnlyHint": false}},
+    {"name": "slack_schedule_message"},
+    {"name": "slack_add_reaction"},
+    {"name": "slack_delete_message", "annotations": {"destructiveHint": true}},
+    {"name": "slack_manage"}
+  ]
+}

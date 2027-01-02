@@ -2,6 +2,12 @@
 
 Date: 2026-12-31
 
+On 2027-01-02, after redistribution/modification permission was confirmed, the
+user requested formal adoption with the hardening workflow's strengths. The
+current distribution and decision are documented in
+[the adoption record](../../docs/claude-policy-advisor.md). The findings and
+recommendation below remain a historical assessment of the original archive.
+
 This document records the original archive assessment. The user subsequently
 authorized fixes to findings 1–3; see [remediation and validation](REMEDIATION.md).
 The ZIP remains unchanged, while `source/` now contains the patched review copy.

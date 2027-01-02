@@ -24,6 +24,7 @@ REPOSITORY = "DharmaDoll/agent-control-plane"
 SKILLS = (
     "spec-driven-development", "controlled-github", "secret-checks",
     "codex-hardening", "claude-code-hardening", "package-cooldown",
+    "claude-policy-advisor",
 )
 MAX_FILES = 4096
 MAX_FILE_BYTES = 8 * 1024 * 1024

@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "deny": [
+      "mcp__claude_ai_Slack__slack_send_message",
+      "mcp__claude_ai_Slack__slack_schedule_message",
+      "mcp__claude_ai_Slack__slack_add_reaction",
+      "mcp__claude_ai_Slack__slack_delete_message",
+      "mcp__claude_ai_Slack__slack_manage"
+    ],
+    "allow": [
+      "mcp__claude_ai_Slack__slack_search_messages",
+      "mcp__claude_ai_Slack__slack_read_thread"
+    ]
+  }
+}

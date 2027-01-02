@@ -32,7 +32,7 @@ NAMES = (
     "controlled-github",
     "secret-checks",
     "codex-hardening",
-    "claude-code-hardening", "package-cooldown",
+    "claude-code-hardening", "package-cooldown", "claude-policy-advisor",
 )
 
 
@@ -207,6 +207,28 @@ class InstallationContractTests(unittest.TestCase):
         report = self.install(*selected)
         self.assertEqual(set(self.rows(report)), set(selected))
         self.assertEqual(set(p.name for p in self.dest.iterdir()), set(selected))
+
+    def test_real_advisor_is_self_contained(self):
+        name = "claude-policy-advisor"
+        fixture = self.source / "skills" / name
+        shutil.rmtree(fixture)
+        shutil.copytree(ROOT / "skills" / name, fixture)
+        self.sha = self.commit()
+        report = self.install(name)
+        self.assertEqual(report["status"], "PASS")
+        installed = self.dest / name
+        for arguments in (
+            [str(installed / "scripts/switch.py"), "bundle", "take", "npm"],
+            [str(installed / "scripts/check.py"), "take",
+             str(installed / "assets/profiles/take.json")],
+            [str(installed / "scripts/candidate.py"), "--help"],
+        ):
+            result = subprocess.run([sys.executable, "-I", "-B", *arguments],
+                                    cwd=self.root, env=self.env, capture_output=True,
+                                    text=True, timeout=10)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.verify()["status"], "PASS")
+        self.assertEqual(set(p.name for p in self.dest.iterdir()), {name})
 
     def test_manifest_records_expected_commit_and_independent_hashes(self):
         self.install("controlled-github")

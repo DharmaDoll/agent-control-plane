@@ -1,0 +1,13 @@
+{
+  "npm": ["registry.npmjs.org:443"],
+  "pypi": ["pypi.org:443", "files.pythonhosted.org:443"],
+  "git-https": ["github.com:443"],
+  "github-api": ["api.github.com:443"],
+  "maven": ["repo.maven.apache.org:443"],
+  "nuget": ["api.nuget.org:443"],
+  "go": ["proxy.golang.org:443", "sum.golang.org:443"],
+  "rust": ["index.crates.io:443", "static.crates.io:443"],
+  "local-api": ["localhost:3000", "127.0.0.1:3000"],
+  "corp-npm": ["npm.corp.example:443"],
+  "corp-pypi": ["pypi.corp.example:443"]
+}

@@ -9,6 +9,12 @@ Prepare a bounded local-tool policy for Claude Code. This skill is self-containe
 and can be invoked as `/claude-code-hardening` in Claude Code. Its Python 3.10+
 helper uses only the standard library on POSIX systems.
 
+Keep this workflow for initial task-based sandbox candidates. Third-party skill
+inspection, network refusal diagnosis and MCP permission review belong to the
+separate `claude-policy-advisor` skill when available. Neither skill depends on
+the other at runtime; do not combine their outputs automatically or treat an
+advisor proposal as a replacement for this baseline's activation gate.
+
 **Current evidence: candidate generation and artifact checks only. No Claude Code
 version is runtime-certified.** The helper neither starts Claude nor changes its
 active settings. Do not describe a generated candidate as installed, active,
